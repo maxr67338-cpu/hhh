@@ -1,5 +1,5 @@
 --// Half Punch - Horizontal Head-Strike Hitbox & Physics Suite (Optimized by Max)
---// Theme: Obsidian Black & Crimson Red | Built by Max | GODMOD FIXED
+--// Theme: Obsidian Black & Crimson Red | Built by Max | GODMOD FIXED (UNSTERBLICHKEIT)
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -27,10 +27,10 @@ local Config = {
  JumpEnabled = false,
  JumpPower = 50,
  
- --// GODMOD CONFIGURATION (FIXED)
- GodMode = false,       
+ --// GODMODE CONFIGURATION (FIXED FOR IMMORTALITY)
+ GodMode = false, 
  GodModeHealth = 999999, 
- GodModeRegen = 50,     -- Schnelle Heilung als Backup
+ GodModeRegen = 50, 
  GodModeNoKnockback = true, 
 }
 
@@ -82,7 +82,7 @@ local function GetSafeParent()
 end
 
 local ParentGui = GetSafeParent()
-if ParentGui:FindFirstChild("You so slow") then
+if ParentGui:FindFirstChild("HalfPunchProUI") then
  ParentGui:FindFirstChild("HalfPunchProUI"):Destroy()
 end
 
@@ -870,7 +870,7 @@ CreateSlider(RightColumn, "Jump Power Value", 10, 260, Config.JumpPower, " JP", 
 end)
 
 --// GODMODE TOGGLE IN UI
-CreateToggle(RightColumn, "GOD MODE", "Unsterblich, Regeneration & No-Knockback", Config.GodMode, function(val)
+CreateToggle(RightColumn, "GOD MODE", "IMMORTAL: Full Health Always, No Death", Config.GodMode, function(val)
  Config.GodMode = val
 end)
 
@@ -969,7 +969,7 @@ pcall(function()
  if hookmetamethod and getnamecallmethod then
  local oldNamecall
  oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
- local method = getnamecallmethod()
+ local method = getnamecallMethod()
  if not Unloaded and Config.AntiFallDamage and (method == "FireServer" or method == "InvokeServer") then
  local rName = string.lower(tostring(self))
  if string.find(rName, "fall") or string.find(rName, "selfdamage") or string.find(rName, "impact") then
@@ -1235,56 +1235,4 @@ table.insert(Connections, RunService.Heartbeat:Connect(function()
  end
 
  -- Detect intruders crossing inside the Shield circle & trigger zero-recoil 2-shovel scoop
- if Config.AntiDamageShield and not ShovelSweep.Active then
- local radius = Config.ShieldRadius
- local now = tick()
- for _, otherPlayer in ipairs(Players:GetPlayers()) do
- if otherPlayer ~= LocalPlayer and otherPlayer.Character then
- if not ShieldCooldowns[otherPlayer] or (now - ShieldCooldowns[otherPlayer]) >= 0.75 then
- local tChar = otherPlayer.Character
- local tRoot = tChar:FindFirstChild("HumanoidRootPart")
- local tHum = tChar:FindFirstChildOfClass("Humanoid")
- if tRoot and tHum and tHum.Health > 0 then
- local flatOffset = Vector3.new(tRoot.Position.X - root.Position.X, 0, tRoot.Position.Z - root.Position.Z)
- local vertDiff = math.abs(
- tRoot.Position.Y - root.Position.Y
- )
- if flatOffset.Magnitude < radius and vertDiff < 5 then
- local dir = flatOffset.Unit
- StartShovelSweep(char, root, tChar, dir)
- ShieldCooldowns[otherPlayer] = now
- end
- end
- end
- end
- end
- end
-
- --// GODMODE: HEALTH REGENERATION & DAMAGE FILTER
- if Config.GodMode and char and hum then
- -- Sofortige Heilung falls Health sinkt
- if hum.Health < hum.MaxHealth then
- hum.Health = math.min(hum.Health + Config.GodModeRegen, Config.GodModeHealth)
- end
- 
- -- Filtert eingehenden Schaden (falls FireDamage oder ähnliches verwendet wird)
- if not Connections._GodModDamageFilter then
- table.insert(Connections, hum:GetPropertyChangedSignal("Health"):Connect(function()
-    -- Falls Health unter 99% fällt, sofort auf Maximum setzen
-    if hum.Health < hum.MaxHealth * 0.99 then
-        hum.Health = hum.MaxHealth
-    end
- end))
- end
- end
-end))
-
---// Character Added Handler (Re-apply settings on respawn)
-table.insert(Connections, LocalPlayer.CharacterAdded:Connect(function(char)
- local hum = char:FindFirstChildOfClass("Humanoid")
- if hum then
- -- Setze maximale HP für Godmode
- hum.MaxHealth = Config.GodMode and Config.GodModeHealth or 100
- hum.Health = hum.MaxHealth
- end
-end))
+ if Config.AntiDamageShield and not
