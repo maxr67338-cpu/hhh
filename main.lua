@@ -82,7 +82,7 @@ local function GetSafeParent()
 end
 
 local ParentGui = GetSafeParent()
-if ParentGui:FindFirstChild("HalfPunchProUI") then
+if ParentGui:FindFirstChild("You so slow") then
  ParentGui:FindFirstChild("HalfPunchProUI"):Destroy()
 end
 
